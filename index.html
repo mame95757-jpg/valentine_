@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khaled ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: radial-gradient(circle,#ffb3d9,#ffcce6);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* قلوب خلفية */
+.hearts span{
+    position:absolute;
+    animation: float 8s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh) scale(1); opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-10vh) scale(1.8); opacity:0;}
+}
+
+#name{
+    font-size: clamp(40px, 8vw, 70px);
+    font-weight:bold;
+    color:#ff2f6f;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+#question{
+    font-size: clamp(26px,6vw,55px);
+    color:#6a0044;
+    margin:20px;
+}
+
+#loveMessage{
+    font-size:24px;
+    color:#b30059;
+    margin-top:15px;
+    display:none;
+}
+
+#sticker{
+    width: clamp(200px,60vw,420px);
+    margin:25px;
+    border-radius:20px;
+}
+
+.buttons{
+    position:relative;
+    width:100%;
+    height:200px;
+}
+
+button{
+    border:none;
+    padding:14px 35px;
+    border-radius:30px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* زر Yes */
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+/* زر No */
+#no{
+    background:white;
+    color:#ff4d6d;
+    position:absolute;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 20px rgba(255,0,100,0.6);
+}
+
+/* كلمة هربت */
+#no::after{
+    content:"هربت 😜";
+    position:absolute;
+    top:-28px;
+    left:0;
+    right:0;
+    font-size:14px;
+    color:#b30059;
+    opacity:0;
+    transition:0.3s;
+}
+
+#no.move::after{
+    opacity:1;
+}
+
+/* ألعاب نارية */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="hearts" id="hearts"></div>
+
+<div id="name">KHALED ❤️</div>
+<div id="question">بدك تكون الفالنتاين تبعي؟🙈</div>
+<div id="loveMessage">دودي 🥰 إنت أحلى شي بحياتي! بحبك قد الدنيا 💖</div>
+
+<img id="sticker" src="https://media.giphy.com/media/1hqb8LwPS2xCNCpWH8/giphy.gif">
+
+<div class="buttons">
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 😈</button>
+</div>
+
+<script>
+/* قلوب */
+const hearts = document.getElementById("hearts");
+setInterval(()=>{
+    const h=document.createElement("span");
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*25+15+"px";
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+},300);
+
+const noBtn=document.getElementById("no");
+const q=document.getElementById("question");
+const sticker=document.getElementById("sticker");
+const yesBtn=document.getElementById("yes");
+const loveMessage=document.getElementById("loveMessage");
+
+const lines=[
+ "عنجد؟ 😳 فكّر منيح!",
+ "لااا 😭 قلبي!",
+ "خلص رح أزعل 🥺",
+ "ترى ما بمزح 💔",
+ "آخر فرصة 😈",
+ "خلص! بطّلت أتحمّل 😂"
+];
+
+const stickers=[
+ "https://media.giphy.com/media/1hqb8LwPS2xCNCpWH8/giphy.gif",
+ "https://media.giphy.com/media/3Rk02v79wCPw6Z9Ama/giphy.gif",
+ "https://media.giphy.com/media/OHRF8LZis06OiPDJby/giphy.gif",
+ "https://media.giphy.com/media/q1R1ZiUskINVOn6bz3/giphy.gif",
+ "https://media.giphy.com/media/CD7CSh7OmZ2Rv6ozKd/giphy.gif",
+ "https://media.giphy.com/media/Tga4sDdqQGONpPeNsS/giphy.gif"
+];
+
+let count=0;
+
+function moveNoButton(){
+    if(count>=6){
+        noBtn.style.display="none";
+        return;
+    }
+
+    const x=Math.random()*(window.innerWidth-140);
+    const y=Math.random()*(window.innerHeight-140);
+
+    noBtn.classList.add("move");
+
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+
+    q.textContent=lines[count];
+    sticker.src=stickers[count];
+    count++;
+
+    setTimeout(()=>{
+        noBtn.classList.remove("move");
+    },800);
+}
+
+/* كمبيوتر */
+noBtn.addEventListener("mouseover", moveNoButton);
+
+/* موبايل */
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveNoButton();
+});
+
+yesBtn.addEventListener("click",()=>{
+    q.textContent="وافقت 😍💍";
+    sticker.src="https://media.giphy.com/media/qFmdpUKAFZ6rMobzzu/giphy.gif";
+    loveMessage.style.display="block";
+    yesBtn.style.display="none";
+    noBtn.style.display="none";
+    launchFireworks();
+});
+
+/* ألعاب نارية */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function launchFireworks(){
+    for(let i=0;i<100;i++){
+        setTimeout(()=>{
+            const x=Math.random()*canvas.width;
+            const y=Math.random()*canvas.height/2;
+            for(let j=0;j<25;j++){
+                ctx.beginPath();
+                ctx.arc(x+Math.random()*60-30,y+Math.random()*60-30,3,0,Math.PI*2);
+                ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+                ctx.fill();
+            }
+        },i*40);
+    }
+}
+</script>
+
+</body>
+</html>
